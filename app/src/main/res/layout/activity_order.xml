@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F4F6F8">
+
+    <LinearLayout
+        android:id="@+id/layoutOrderHeader"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:padding="15dp"
+        android:background="#FFFFFF"
+        android:elevation="4dp"
+        android:gravity="center_vertical"
+        android:layout_alignParentTop="true">
+
+        <ImageButton
+            android:id="@+id/btnBack"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:src="@android:drawable/ic_menu_revert"
+            android:background="@android:color/transparent"
+            android:layout_marginEnd="10dp"/>
+
+
+        <TextView
+            android:id="@+id/tvOrderTableName"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Bàn..."
+            android:textSize="20sp"
+            android:textStyle="bold"
+            android:textColor="#2D3748"/>
+
+        <Button
+            android:id="@+id/btnAddItemToOrder"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="+ THÊM MÓN"
+            android:backgroundTint="#4CAF50"
+            android:textColor="#FFFFFF"/>
+    </LinearLayout>
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rvOrderItems"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_below="@id/layoutOrderHeader"
+        android:layout_above="@id/layoutOrderBottom"
+        android:padding="10dp"/>
+
+    <LinearLayout
+        android:id="@+id/layoutOrderBottom"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:background="#FFFFFF"
+        android:elevation="8dp"
+        android:padding="15dp"
+        android:layout_alignParentBottom="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginBottom="10dp">
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Tổng tiền cần thanh toán:"
+                android:textSize="16sp"
+                android:textColor="#4A5568"/>
+
+            <TextView
+                android:id="@+id/tvOrderTotal"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="0 đ"
+                android:textSize="22sp"
+                android:textStyle="bold"
+                android:textColor="#E53E3E"/>
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/btnPayCash"
+                android:layout_width="0dp"
+                android:layout_height="55dp"
+                android:layout_weight="1"
+                android:text="TIỀN MẶT"
+                android:layout_marginEnd="5dp"
+                android:backgroundTint="#2D3748"/>
+
+            <Button
+                android:id="@+id/btnPayOnline"
+                android:layout_width="0dp"
+                android:layout_height="55dp"
+                android:layout_weight="1"
+                android:text="CHUYỂN KHOẢN"
+                android:layout_marginStart="5dp"
+                android:backgroundTint="#B85A74"/>
+        </LinearLayout>
+    </LinearLayout>
+</RelativeLayout>
